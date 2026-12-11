@@ -8,8 +8,8 @@
     "de": "Tarife und Verbrauch von Romande Energie aus Ihrem Kundenportal",
     "es": "Tarifas y consumo de Romande Energie desde su área de cliente"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-romande-energie:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-romande-energie:1.1.0",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-romande-energie/main/cover.png",
   "categories": ["energy"],
