@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Romande Energie integration, created from the Gladys JavaScript template.
+- First version of the Romande Energie integration, created from the Gladys JavaScript template: high and low tariffs, total and daily consumption read from the customer area (Switzerland, cloud), and a connection test action.
+- Scene trigger `tariff_changed`, scene action `refresh_data` and the `energy_status` dashboard widget.
+- Documentation in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- Integration SDK checked against the latest version (0.16.1, unchanged).
+
+### Removed
+
+- The template's demonstration devices, weather driver, scene trigger/action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-romande-energie/commits/main

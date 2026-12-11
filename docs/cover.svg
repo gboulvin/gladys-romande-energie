@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d6e"/>
+      <stop offset="1" stop-color="#1b7fc4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="190" r="105" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M430 90 L335 210 H395 L370 300 L470 170 H408 Z" fill="#ffd23f"/>
+  <text x="400" y="395" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Romande Energie</text>
+  <text x="400" y="450" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#cfe6f7">Tarifs · Consommation · Tarife · Consumo</text>
+  <g fill="#ffffff" fill-opacity="0.85">
+    <rect x="230" y="485" width="40" height="14" rx="3"/>
+    <rect x="290" y="475" width="40" height="24" rx="3"/>
+    <rect x="350" y="465" width="40" height="34" rx="3"/>
+    <rect x="410" y="478" width="40" height="21" rx="3"/>
+    <rect x="470" y="470" width="40" height="29" rx="3"/>
+    <rect x="530" y="482" width="40" height="17" rx="3"/>
+  </g>
+</svg>

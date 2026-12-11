@@ -3,177 +3,268 @@
   "type": "device",
   "name": "Romande Energie",
   "description": {
-    "en": "Tarifs + consommation (espace client)",
-    "fr": "Intégration Romande Energie pour Gladys Assistant.",
-    "de": "Romande Energie-Integration für Gladys Assistant.",
-    "es": "Integración de Romande Energie para Gladys Assistant."
+    "en": "Romande Energie tariffs and consumption from your customer area",
+    "fr": "Tarifs et consommation Romande Energie depuis votre espace client",
+    "de": "Tarife und Verbrauch von Romande Energie aus Ihrem Kundenportal",
+    "es": "Tarifas y consumo de Romande Energie desde su área de cliente"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-romande-energie:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-romande-energie/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the e-mail and password of your Romande Energie customer area. They are only sent to Romande Energie.",
+        "fr": "Saisissez l'e-mail et le mot de passe de votre espace client Romande Energie. Ils ne sont envoyés qu'à Romande Energie.",
+        "de": "Geben Sie E-Mail und Passwort Ihres Romande-Energie-Kundenportals ein. Sie werden nur an Romande Energie gesendet.",
+        "es": "Introduzca el correo y la contraseña de su área de cliente Romande Energie. Solo se envían a Romande Energie."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.romande-energie.ch",
+          "label": {
+            "en": "Romande Energie",
+            "fr": "Romande Energie",
+            "de": "Romande Energie",
+            "es": "Romande Energie"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Login of your customer area.",
+        "fr": "Identifiant de votre espace client.",
+        "de": "Benutzername Ihres Kundenportals.",
+        "es": "Usuario de su área de cliente."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.com",
+        "de": "z. B. name@beispiel.com",
+        "es": "p. ej. nombre@ejemplo.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your customer area.",
+        "fr": "Mot de passe de votre espace client.",
+        "de": "Passwort Ihres Kundenportals.",
+        "es": "Contraseña de su área de cliente."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the customer area is read, in seconds (15 minutes minimum).",
+        "fr": "Fréquence de lecture de l'espace client, en secondes (15 minutes minimum).",
+        "de": "Wie oft das Kundenportal gelesen wird, in Sekunden (mindestens 15 Minuten).",
+        "es": "Frecuencia de lectura del área de cliente, en segundos (mínimo 15 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 900,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 45
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "tariff_changed",
+      "label": {
+        "en": "Tariff changed",
+        "fr": "Tarif modifié",
+        "de": "Tarif geändert",
+        "es": "Tarifa modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The high or low tariff differs from the previous reading.",
+        "fr": "Le tarif haut ou bas diffère de la lecture précédente.",
+        "de": "Der Hoch- oder Niedertarif weicht vom letzten Wert ab.",
+        "es": "La tarifa alta o baja difiere de la lectura anterior."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "tariff_high",
+          "type": "number",
+          "label": {
+            "en": "High tariff (CHF/kWh)",
+            "fr": "Tarif haut (CHF/kWh)",
+            "de": "Hochtarif (CHF/kWh)",
+            "es": "Tarifa alta (CHF/kWh)"
+          }
+        },
+        {
+          "key": "tariff_low",
+          "type": "number",
+          "label": {
+            "en": "Low tariff (CHF/kWh)",
+            "fr": "Tarif bas (CHF/kWh)",
+            "de": "Niedertarif (CHF/kWh)",
+            "es": "Tarifa baja (CHF/kWh)"
+          }
+        },
+        {
+          "key": "previous_tariff_high",
+          "type": "number",
+          "label": {
+            "en": "Previous high tariff (CHF/kWh)",
+            "fr": "Ancien tarif haut (CHF/kWh)",
+            "de": "Vorheriger Hochtarif (CHF/kWh)",
+            "es": "Tarifa alta anterior (CHF/kWh)"
+          }
+        },
+        {
+          "key": "previous_tariff_low",
+          "type": "number",
+          "label": {
+            "en": "Previous low tariff (CHF/kWh)",
+            "fr": "Ancien tarif bas (CHF/kWh)",
+            "de": "Vorheriger Niedertarif (CHF/kWh)",
+            "es": "Tarifa baja anterior (CHF/kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh Romande Energie data",
+        "fr": "Actualiser les données Romande Energie",
+        "de": "Romande-Energie-Daten aktualisieren",
+        "es": "Actualizar los datos de Romande Energie"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read tariffs and consumption now.",
+        "fr": "Lit les tarifs et la consommation maintenant.",
+        "de": "Liest Tarife und Verbrauch jetzt.",
+        "es": "Lee las tarifas y el consumo ahora."
+      },
+      "timeout_seconds": 45,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "tariff_high",
+          "type": "number",
+          "label": {
+            "en": "High tariff (CHF/kWh)",
+            "fr": "Tarif haut (CHF/kWh)",
+            "de": "Hochtarif (CHF/kWh)",
+            "es": "Tarifa alta (CHF/kWh)"
+          }
+        },
+        {
+          "key": "tariff_low",
+          "type": "number",
+          "label": {
+            "en": "Low tariff (CHF/kWh)",
+            "fr": "Tarif bas (CHF/kWh)",
+            "de": "Niedertarif (CHF/kWh)",
+            "es": "Tarifa baja (CHF/kWh)"
+          }
+        },
+        {
+          "key": "total_kwh",
+          "type": "number",
+          "label": {
+            "en": "Total consumption (kWh)",
+            "fr": "Consommation totale (kWh)",
+            "de": "Gesamtverbrauch (kWh)",
+            "es": "Consumo total (kWh)"
+          }
+        },
+        {
+          "key": "daily_kwh",
+          "type": "number",
+          "label": {
+            "en": "Daily consumption (kWh)",
+            "fr": "Consommation du jour (kWh)",
+            "de": "Tagesverbrauch (kWh)",
+            "es": "Consumo diario (kWh)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "energy_status",
+      "label": {
+        "en": "Romande Energie",
+        "fr": "Romande Energie",
+        "de": "Romande Energie",
+        "es": "Romande Energie"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Tariffs, daily consumption and customer area status.",
+        "fr": "Tarifs, consommation du jour et état de l'espace client.",
+        "de": "Tarife, Tagesverbrauch und Status des Kundenportals.",
+        "es": "Tarifas, consumo diario y estado del área de cliente."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 45
     }
-  ]
+  ],
+  "countries": ["CH"]
 }
