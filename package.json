@@ -1,6 +1,6 @@
 {
   "name": "gladys-romande-energie",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Gladys Assistant integration for Romande Energie: tariffs and consumption.",
   "type": "module",
